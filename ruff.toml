@@ -1,0 +1,8 @@
+target-version = "py312"
+extend-exclude = ["**/migrations"]
+
+[lint]
+extend-select = ["I", "S", "DJ"]
+
+[lint.per-file-ignores]
+"**/test_*.py" = ["S101"]
