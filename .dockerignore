@@ -1,0 +1,17 @@
+**
+!requirements.txt
+!manage.py
+!config/
+!config/**
+!schedule/
+!schedule/**
+
+**/.env
+**/.env.*
+**/__pycache__/
+**/*.py[cod]
+**/*.sqlite3
+**/*.log
+**/.pytest_cache/
+**/.coverage*
+**/htmlcov/

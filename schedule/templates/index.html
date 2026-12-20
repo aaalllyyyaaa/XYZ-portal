@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <title>XYZ Clinic | Doctors' Schedule</title>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <div class="header__logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                        <path d="M0 0H5Q15 0 15 10V15H10Q0 15 0 5Z M32 0V5Q32 15 22 15H17V10Q17 0 27 0Z
+                                 M0 32V27Q0 17 10 17H15V22Q15 32 5 32Z M32 32H27Q17 32 17 22V17H22Q32 17 32 27Z"/>
+                    </svg>
+                    XYZ Clinic
+                </div>
+                <span class="header__version">Version 1.0</span>
+            </div>
+
+            <h1 class="header__title" id="schedule-title">Doctors’ Schedule</h1>
+        </div>
+    </header>
+
+    <main>
+        <section class="schedule">
+            <div class="container">
+                <table class="schedule__table" aria-labelledby="schedule-title">
+                    <thead>
+                        <tr>
+                            <th scope="col">Doctor</th>
+                            <th scope="col">Start</th>
+                            <th scope="col">End</th>
+                            <th scope="col">Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doctor in doctors %}
+                            <tr>
+                                <th scope="row">{{ doctor.doctor_name }}</th>
+                                <td>{{ doctor.start_time|time:"H:i" }}</td>
+                                <td>{{ doctor.end_time|time:"H:i" }}</td>
+                                <td>{{ doctor.duration }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">No shifts scheduled.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

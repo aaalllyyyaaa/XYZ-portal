@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.vscode/
+db.sqlite3
+staticfiles/
+coverage.xml
+.coverage.*
+.mypy_cache/
+*.log

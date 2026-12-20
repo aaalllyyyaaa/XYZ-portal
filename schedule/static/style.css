@@ -1,0 +1,196 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #372326;
+    color: #FFF4DF;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* ==== CONTAINER ==== */
+
+.container {
+    width: 88%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ==== HEADER ==== */
+
+.header {
+    background-color: #412329;
+    background-image:
+        linear-gradient(90deg, #412329 39%, rgba(65, 35, 41, 0.85) 50%, rgba(65, 35, 41, 0.08) 80%),
+        url('leaves.jpg');
+    background-position: center 48%;
+    background-size: cover;
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255, 244, 223, 0.3);
+}
+
+.header__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 21px;
+    font-family: Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.header__logo svg {
+    width: 1.14em;
+    height: 1.14em;
+    color: #D9B668;
+}
+
+.header__version {
+    font-size: 14px;
+    font-weight: 500;
+    background: #412329;
+    border-radius: 4px;
+    padding: 5px 10px;
+}
+
+.header__title {
+    max-width: 65%;
+    font-size: 35px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    margin: 0;
+    padding: 42px 0;
+}
+
+@media (min-width: 640px) {
+    .header {
+        background-position: right center, right 48%;
+        background-size: 70% 100%, 43% auto;
+        background-repeat: no-repeat;
+    }
+
+    .header__inner {
+        padding: 28px 0;
+    }
+
+    .header__logo {
+        font-size: 25px;
+    }
+
+    .header__version {
+        font-size: 16px;
+    }
+
+    .header__title {
+        font-size: min(5.5vw, 60px);
+        padding: 64px 0;
+    }
+}
+
+/* ==== SCHEDULE ==== */
+
+.schedule {
+    padding: 42px 0;
+}
+
+.schedule__table {
+    width: 100%;
+    border-collapse: collapse;
+
+    text-align: left;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.schedule__table th {
+    font-weight: 500;
+}
+
+.schedule__table thead {
+    color: #E3C797;
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.schedule__table thead th {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #97715E;
+}
+
+.schedule__table tbody tr {
+    border-bottom: 1px solid #68494A;
+}
+
+.schedule__table tbody th,
+.schedule__table td {
+    padding: 22px 0;
+}
+
+.schedule__table th:first-child {
+    width: 34%;
+}
+
+.schedule__table tr > :last-child {
+    text-align: right;
+}
+
+@media (min-width: 640px) {
+    .schedule {
+        padding: 52px 0;
+    }
+
+    .schedule__table {
+        font-size: 20px;
+    }
+
+    .schedule__table thead {
+        font-size: 13px;
+        letter-spacing: 1.8px;
+    }
+
+    .schedule__table tbody th,
+    .schedule__table td {
+        padding: 27px 0;
+    }
+}
+
+.schedule__table tbody td:last-child {
+    color: #E3C797;
+    font-weight: 600;
+}
+
+.schedule__table th:nth-child(2),
+.schedule__table th:nth-child(3) {
+    width: 21%;
+}
+
+@media (max-width: 639px) {
+    .schedule__table th:first-child {
+        width: 31%;
+    }
+
+    .schedule__table th:nth-child(2),
+    .schedule__table th:nth-child(3) {
+        width: 18%;
+    }
+
+    .schedule__table tbody td:last-child {
+        white-space: nowrap;
+    }
+}
