@@ -33,3 +33,7 @@ def test_format_minutes_only():
 
 def test_format_invalid_shift():
     assert format_duration(None) == "—"
+
+""" тест с ошибкой"""
+def test_quality_gate():
+    assert False
