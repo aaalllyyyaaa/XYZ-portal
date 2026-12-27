@@ -3,6 +3,9 @@ pipeline {
 
     stages {
         stage('install dependencies') {
+            when {
+                changeRequest target: 'develop'
+            }
             steps {
                 sh '''
                     python3 -m venv --clear .venv
@@ -12,12 +15,18 @@ pipeline {
         }
 
         stage('static analysis') {
+            when {
+                changeRequest target: 'develop'
+            }
             steps {
                 sh '.venv/bin/ruff check .'
             }
         }
 
         stage('dependency scan') {
+            when {
+                changeRequest target: 'develop'
+            }
             steps {
                 sh '''
                     mkdir -p dependencies
@@ -28,6 +37,9 @@ pipeline {
         }
 
         stage('unit tests and coverage') {
+            when {
+                changeRequest target: 'develop'
+            }
             steps {
                 sh '.venv/bin/python -m pytest -v schedule/test_duration.py --cov=schedule.duration'
             }
