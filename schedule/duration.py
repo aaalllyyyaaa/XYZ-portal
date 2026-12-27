@@ -1,5 +1,4 @@
 def shift_minutes(start, end):
-    """return the length of a same-day shift, or none for an invalid interval"""
     start_minutes = start.hour * 60 + start.minute
     end_minutes = end.hour * 60 + end.minute
 

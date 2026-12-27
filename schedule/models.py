@@ -8,6 +8,9 @@ class DoctorSchedule(models.Model):
     start_time = models.TimeField()
     end_time = models.TimeField()
 
+    def __str__(self):
+        return self.doctor_name
+
     @property
     def duration(self):
         minutes = shift_minutes(self.start_time, self.end_time)
