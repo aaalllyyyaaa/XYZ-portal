@@ -8,7 +8,7 @@ USER root
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libbz2-1.0 libexpat1 libffi8 liblzma5 libreadline8t64 \
-    libsqlite3-0 libssl3t64 libuuid1 zlib1g \
+    libsqlite3-0 libssl3t64 libuuid1 zlib1g skopeo \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=python /usr/local/ /usr/local/
