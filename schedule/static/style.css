@@ -34,10 +34,6 @@ body {
 }
 
 .header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
     padding: 22px 0;
     border-bottom: 1px solid rgba(255, 244, 223, 0.3);
 }
@@ -57,14 +53,6 @@ body {
     width: 1.14em;
     height: 1.14em;
     color: #D9B668;
-}
-
-.header__version {
-    font-size: 14px;
-    font-weight: 500;
-    background: #412329;
-    border-radius: 4px;
-    padding: 5px 10px;
 }
 
 .header__title {
@@ -90,10 +78,6 @@ body {
 
     .header__logo {
         font-size: 25px;
-    }
-
-    .header__version {
-        font-size: 16px;
     }
 
     .header__title {

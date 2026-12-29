@@ -1,8 +1,16 @@
 pipeline {
     agent { label 'xyz-ci' }
 
+    environment {
+        APP_IMAGE = 'ghcr.io/aaalllyyyaaa/portal'
+    }
+
     stages {
+
         stage('install dependencies') {
+            when {
+                changeRequest target: 'develop'
+            }
             steps {
                 sh '''
                     python3 -m venv --clear .venv
@@ -12,12 +20,18 @@ pipeline {
         }
 
         stage('static analysis') {
+            when {
+                changeRequest target: 'develop'
+            }
             steps {
                 sh '.venv/bin/ruff check .'
             }
         }
 
         stage('dependency scan') {
+            when {
+                changeRequest target: 'develop'
+            }
             steps {
                 sh '''
                     mkdir -p dependencies
@@ -28,6 +42,9 @@ pipeline {
         }
 
         stage('unit tests and coverage') {
+            when {
+                changeRequest target: 'develop'
+            }
             steps {
                 sh '.venv/bin/python -m pytest -v schedule/test_duration.py --cov=schedule.duration'
             }
@@ -38,7 +55,7 @@ pipeline {
                 branch 'develop'
             }
             steps {
-                sh 'docker buildx build --builder builder --output type=docker,dest=portal.tar .'
+                sh 'docker build -t "$APP_IMAGE:$GIT_COMMIT" .'
             }
         }
 
@@ -48,9 +65,9 @@ pipeline {
             }
             steps {
                 sh '''
-                    trivy image --input portal.tar --scanners vuln --severity HIGH
-                    trivy image --input portal.tar --scanners vuln --severity CRITICAL --exit-code 1
-                    trivy image --input portal.tar --scanners vuln --severity HIGH --ignore-unfixed --exit-code 1
+                    trivy image --image-src docker --scanners vuln --severity HIGH "$APP_IMAGE:$GIT_COMMIT"
+                    trivy image --image-src docker --scanners vuln --severity CRITICAL --exit-code 1 "$APP_IMAGE:$GIT_COMMIT"
+                    trivy image --image-src docker --scanners vuln --severity HIGH --ignore-unfixed --exit-code 1 "$APP_IMAGE:$GIT_COMMIT"
                 '''
             }
         }
@@ -67,10 +84,10 @@ pipeline {
                     set +x
                     auth_dir=$(mktemp -d)
                     trap 'rm -rf "$auth_dir"' EXIT
-                    export REGISTRY_AUTH_FILE="$auth_dir/auth.json"
+                    export DOCKER_CONFIG="$auth_dir"
 
-                    echo "$GHCR_PSW" | skopeo login ghcr.io -u "$GHCR_USR" --password-stdin
-                    skopeo copy docker-archive:portal.tar "docker://ghcr.io/$GHCR_USR/portal:$GIT_COMMIT"
+                    echo "$GHCR_PSW" | docker login ghcr.io -u "$GHCR_USR" --password-stdin
+                    docker push "$APP_IMAGE:$GIT_COMMIT"
                 '''
             }
         }
