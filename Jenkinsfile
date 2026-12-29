@@ -91,5 +91,34 @@ pipeline {
                 '''
             }
         }
+
+        stage('deploy to staging') {
+            when {
+                branch 'develop'
+            }
+            environment {
+                GHCR = credentials('ghcr')
+            }
+            steps {
+                sh '''
+                    set +x
+                    auth_dir=$(mktemp -d)
+                    trap 'rm -rf "$auth_dir"' EXIT
+                    export DOCKER_CONFIG="$auth_dir"
+                    export APP_VERSION="$GIT_COMMIT"
+
+                    echo "$GHCR_PSW" | docker login ghcr.io -u "$GHCR_USR" --password-stdin
+                    docker pull "$APP_IMAGE:$APP_VERSION"
+
+                    staging_compose() {
+                        docker compose -p staging --env-file "$HOME/xyz-staging.env" -f compose.yaml -f compose.deploy.yaml "$@"
+                    }
+
+                    staging_compose up -d --wait db
+                    staging_compose run --rm --no-deps web python manage.py migrate --noinput
+                    staging_compose up -d web nginx
+                '''
+            }
+        }
     }
 }
