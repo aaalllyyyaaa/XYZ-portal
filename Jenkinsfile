@@ -46,7 +46,7 @@ pipeline {
                 changeRequest target: 'develop'
             }
             steps {
-                sh '.venv/bin/python -m pytest -v schedule/test_duration.py --cov=schedule.duration'
+                sh '.venv/bin/python -m pytest -v tests/test_duration.py --cov=schedule.duration'
             }
         }
 
