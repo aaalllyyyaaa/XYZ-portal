@@ -9,7 +9,10 @@ pipeline {
 
         stage('install dependencies') {
             when {
-                changeRequest target: 'develop'
+                anyOf {
+                    changeRequest target: 'develop'
+                    branch 'develop'
+                }
             }
             steps {
                 sh '''
@@ -46,7 +49,7 @@ pipeline {
                 changeRequest target: 'develop'
             }
             steps {
-                sh '.venv/bin/python -m pytest -v schedule/test_duration.py --cov=schedule.duration'
+                sh '.venv/bin/python -m pytest -v tests/test_duration.py --cov=schedule.duration'
             }
         }
 
@@ -118,6 +121,24 @@ pipeline {
                     staging_compose run --rm --no-deps web python manage.py migrate --noinput
                     staging_compose up -d web nginx
                 '''
+            }
+        }
+
+        stage('smoke test') {
+            when {
+                branch 'develop'
+            }
+            steps {
+                sh '.venv/bin/python -m pytest -v tests/test_staging.py::test_smoke'
+            }
+        }
+
+        stage('integration test') {
+            when {
+                branch 'develop'
+            }
+            steps {
+                sh '.venv/bin/python -m pytest -v tests/test_staging.py::test_integration'
             }
         }
     }
